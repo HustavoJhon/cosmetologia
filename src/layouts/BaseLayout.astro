@@ -1,0 +1,97 @@
+---
+import '../styles/globals.css';
+import '../styles/animations.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import WhatsAppButton from '../components/layout/WhatsAppButton.astro';
+import { generateSEO, generateSchemaBusiness } from '../utils/seo';
+import { SITE_CONFIG } from '../data/site-config';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  author?: string;
+  tags?: string[];
+  transparentHeader?: boolean;
+}
+
+const seo = generateSEO(Astro.props);
+const schema = generateSchemaBusiness();
+const { transparentHeader = false } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es-MX" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)" />
+
+  <title>{seo.title}</title>
+  <meta name="description" content={seo.description} />
+  <link rel="canonical" href={seo.canonical} />
+
+  <meta property="og:type" content={seo.openGraph.type} />
+  <meta property="og:locale" content={seo.openGraph.locale} />
+  <meta property="og:site_name" content={seo.openGraph.siteName} />
+  <meta property="og:title" content={seo.openGraph.title} />
+  <meta property="og:description" content={seo.openGraph.description} />
+  <meta property="og:url" content={seo.openGraph.url} />
+  <meta property="og:image" content={new URL(seo.openGraph.images[0].url, SITE_CONFIG.url).href} />
+  <meta property="og:image:width" content={String(seo.openGraph.images[0].width)} />
+  <meta property="og:image:height" content={String(seo.openGraph.images[0].height)} />
+
+  <meta name="twitter:card" content={seo.twitter.card} />
+  <meta name="twitter:title" content={seo.twitter.title} />
+  <meta name="twitter:description" content={seo.twitter.description} />
+  <meta name="twitter:image" content={new URL(seo.twitter.image, SITE_CONFIG.url).href} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <script>
+    const theme = localStorage.getItem('theme');
+    if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+</head>
+<body class="overflow-x-hidden">
+  <div class="cursor-dot hidden md:block" />
+  <div class="cursor-ring hidden md:block" />
+
+  <Header transparent={transparentHeader} />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+
+  <script>
+    import { initCursorFollower, initThemeToggle, initRevealAnimations, initFAQAccordion } from '../animations/gsap-init.ts';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCursorFollower();
+      initThemeToggle();
+      initRevealAnimations();
+      initFAQAccordion();
+
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => initRevealAnimations());
+      }
+
+      window.addEventListener('astro:page-load', () => {
+        initRevealAnimations();
+        initFAQAccordion();
+      });
+    });
+  </script>
+</body>
+</html>

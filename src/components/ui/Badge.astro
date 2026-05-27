@@ -1,0 +1,18 @@
+---
+export interface Props {
+  text: string;
+  variant?: 'gold' | 'rose' | 'default';
+}
+
+const { text, variant = 'default' } = Astro.props;
+
+const variants = {
+  gold: 'bg-premium-gold/10 text-premium-gold border-premium-gold/20',
+  rose: 'bg-premium-rose/10 text-premium-rose border-premium-rose/20',
+  default: 'glass text-premium-cream border-white/10',
+};
+---
+
+<span class={`inline-flex items-center px-3 py-1 text-xs font-medium rounded-full border ${variants[variant]}`}>
+  {text}
+</span>

@@ -1,0 +1,26 @@
+---
+export interface Props {
+  title: string;
+  subtitle?: string;
+  center?: boolean;
+  light?: boolean;
+  className?: string;
+  decorative?: boolean;
+}
+
+const { title, subtitle, center = true, light = false, className = '', decorative = true } = Astro.props;
+---
+
+<div class={`space-y-4 ${center ? 'text-center' : ''} ${className}`}>
+  {decorative && (
+    <div class={`decorative-line-center mb-6 ${center ? 'mx-auto' : ''}`} />
+  )}
+  <h2 class={`premium-heading ${light ? 'text-premium-cream' : 'text-premium-dark dark:text-premium-cream'}`}>
+    {title}
+  </h2>
+  {subtitle && (
+    <p class={`text-lg max-w-2xl ${center ? 'mx-auto' : ''} ${light ? 'text-gray-300' : 'text-gray-500 dark:text-gray-400'}`}>
+      {subtitle}
+    </p>
+  )}
+</div>
