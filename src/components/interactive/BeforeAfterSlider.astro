@@ -1,0 +1,35 @@
+---
+export interface Props {
+  before: string;
+  after: string;
+  title: string;
+  description: string;
+}
+const { before, after, title, description } = Astro.props;
+---
+
+<div class="relative glass-card rounded-2xl overflow-hidden group">
+  <div class="relative w-full aspect-[4/3] overflow-hidden">
+    <div class="absolute inset-0 flex">
+      <div class="w-1/2 relative overflow-hidden">
+        <img src={before} alt={`${title} - Antes`} class="w-full h-full object-cover absolute inset-0" loading="lazy" />
+        <div class="absolute inset-0 bg-black/10" />
+      </div>
+      <div class="w-1/2 relative overflow-hidden">
+        <img src={after} alt={`${title} - Después`} class="w-full h-full object-cover absolute inset-0" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="absolute top-4 left-4 z-10 bg-premium-dark/70 text-premium-cream text-xs px-3 py-1 rounded-full backdrop-blur-sm">
+      Antes
+    </div>
+    <div class="absolute top-4 right-4 z-10 bg-premium-gold/80 text-premium-dark text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">
+      Después
+    </div>
+  </div>
+
+  <div class="p-5 space-y-2">
+    <h4 class="font-display font-semibold text-premium-dark dark:text-premium-cream">{title}</h4>
+    <p class="text-sm text-gray-500 dark:text-gray-400">{description}</p>
+  </div>
+</div>

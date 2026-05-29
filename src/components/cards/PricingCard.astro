@@ -1,0 +1,64 @@
+---
+import { formatPrice } from '../../utils/helpers';
+import type { Package, Membership } from '../../data/pricing';
+
+export interface Props {
+  item: Package | Membership;
+  type: 'package' | 'membership';
+}
+const { item, type } = Astro.props;
+const isPackage = type === 'package';
+const pkg = item as Package;
+const mem = item as Membership;
+---
+
+<div class={`relative glass-card rounded-2xl p-8 ${item.featured ? 'ring-2 ring-premium-gold scale-[1.02]' : ''} hover-lift`}>
+  {item.featured && (
+    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-premium-gold text-premium-dark text-xs font-bold px-4 py-1 rounded-full">
+      Más Popular
+    </div>
+  )}
+
+  <div class="space-y-6">
+    <div>
+      <h3 class="font-display text-xl font-semibold text-premium-dark dark:text-premium-cream">{item.name}</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{item.description}</p>
+    </div>
+
+    <div class="flex items-baseline gap-2">
+      <span class="text-4xl font-bold text-premium-gold">{isPackage ? formatPrice(pkg.price) : `$${mem.price}`}</span>
+      {!isPackage && <span class="text-sm text-gray-400">/ {mem.period}</span>}
+    </div>
+
+    {isPackage && pkg.originalPrice && (
+      <div class="flex items-center gap-2">
+        <span class="text-sm text-gray-400 line-through">{formatPrice(pkg.originalPrice)}</span>
+        <span class="text-xs bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 px-2 py-0.5 rounded-full font-semibold">
+          {pkg.savings}
+        </span>
+      </div>
+    )}
+
+    <ul class="space-y-3">
+      {(isPackage ? pkg.services : mem.benefits).map((item: string) => (
+        <li class="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300">
+          <svg class="w-5 h-5 text-premium-gold shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          {item}
+        </li>
+      ))}
+    </ul>
+
+    <a
+      href="/contacto"
+      class={`block w-full text-center py-3 rounded-full font-semibold text-sm transition-all duration-300 ${
+        item.featured
+          ? 'bg-premium-gold text-premium-dark hover:bg-premium-goldLight hover:shadow-premium-gold'
+          : 'border-2 border-premium-gold/30 text-premium-gold hover:bg-premium-gold hover:text-premium-dark'
+      }`}
+    >
+      {isPackage ? 'Adquirir Paquete' : 'Suscribirme'}
+    </a>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+---
+import type { GalleryItem } from '../../data/gallery';
+
+export interface Props {
+  items: GalleryItem[];
+  columns?: number;
+}
+const { items, columns = 3 } = Astro.props;
+---
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="gallery-grid">
+  {items.map((item, i) => (
+    <div
+      class="gallery-item group relative rounded-xl overflow-hidden cursor-pointer hover-lift reveal"
+      data-category={item.category}
+      style={{ animationDelay: `${i * 0.05}s` }}
+    >
+      <img
+        src={item.src}
+        alt={item.alt}
+        class="w-full aspect-square object-cover"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-premium-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400">
+        <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-400">
+          <p class="text-sm text-premium-cream font-medium">{item.alt}</p>
+          <span class="text-xs text-premium-gold">{item.category}</span>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>

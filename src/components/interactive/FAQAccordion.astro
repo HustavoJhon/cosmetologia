@@ -1,0 +1,30 @@
+---
+import type { FAQItem } from '../../data/faq';
+
+const { item } = Astro.props as { item: FAQItem };
+---
+
+<div class="faq-item glass-card rounded-xl overflow-hidden transition-all duration-300">
+  <button class="faq-trigger w-full flex items-center justify-between p-5 md:p-6 text-left cursor-pointer">
+    <span class="font-display font-semibold text-premium-dark dark:text-premium-cream text-base md:text-lg pr-4">
+      {item.question}
+    </span>
+    <svg class="faq-arrow w-5 h-5 text-premium-gold shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+  <div class="faq-content overflow-hidden transition-all duration-300" style="max-height: 0">
+    <div class="px-5 md:px-6 pb-5 md:pb-6">
+      <p class="text-sm md:text-base text-gray-500 dark:text-gray-400 leading-relaxed">{item.answer}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .faq-item.active .faq-arrow {
+    transform: rotate(180deg);
+  }
+  .faq-item.active .faq-content {
+    max-height: 600px !important;
+  }
+</style>

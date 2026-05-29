@@ -1,0 +1,58 @@
+---
+import { formatPrice } from '../../utils/helpers';
+import type { Service } from '../../data/services';
+
+const { service, index = 0 } = Astro.props as { service: Service; index?: number };
+---
+
+<div class="group relative glass-card rounded-2xl overflow-hidden hover-lift reveal" style="animation-delay: {index * 0.1}s">
+  <div class="relative h-56 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-t from-premium-dark/60 to-transparent z-10" />
+    <img
+      src={service.image}
+      alt={service.name}
+      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+      loading="lazy"
+    />
+    {service.featured && (
+      <span class="absolute top-4 left-4 z-20 bg-premium-gold text-premium-dark text-xs font-bold px-3 py-1 rounded-full">
+        Destacado
+      </span>
+    )}
+    <div class="absolute bottom-4 left-4 z-20">
+      <span class="text-xs text-premium-cream/70 bg-premium-dark/50 px-3 py-1 rounded-full backdrop-blur-sm uppercase tracking-wider">
+        {service.category}
+      </span>
+    </div>
+  </div>
+
+  <div class="p-6 space-y-4">
+    <h3 class="font-display text-xl font-semibold text-premium-dark dark:text-premium-cream group-hover:text-premium-gold transition-colors">
+      {service.name}
+    </h3>
+    <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-3">
+      {service.description}
+    </p>
+
+    <div class="flex items-center justify-between pt-2">
+      <div>
+        <span class="text-2xl font-bold text-premium-gold">{formatPrice(service.price)}</span>
+        {service.priceNote && (
+          <span class="text-xs text-gray-400 ml-1">{service.priceNote}</span>
+        )}
+      </div>
+      <span class="flex items-center gap-1 text-xs text-gray-400">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        {service.duration}
+      </span>
+    </div>
+
+    <a
+      href={`/servicios/${service.id}`}
+      class="inline-flex items-center gap-2 text-sm font-semibold text-premium-gold hover:text-premium-goldLight transition-colors group/link"
+    >
+      Ver detalle
+      <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </a>
+  </div>
+</div>

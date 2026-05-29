@@ -1,0 +1,55 @@
+---
+import type { BlogPost } from '../../data/blog-posts';
+
+const { post } = Astro.props as { post: BlogPost };
+---
+
+<article class="group glass-card rounded-2xl overflow-hidden hover-lift reveal">
+  <div class="relative h-52 overflow-hidden">
+    <img
+      src={post.image}
+      alt={post.title}
+      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+      loading="lazy"
+    />
+    <div class="absolute top-4 left-4">
+      <span class="text-xs bg-premium-dark/70 text-premium-cream px-3 py-1 rounded-full backdrop-blur-sm">
+        {post.category === 'cuidado-de-la-piel' ? 'Cuidado de la Piel' :
+         post.category === 'ingredientes' ? 'Ingredientes' :
+         post.category === 'tratamientos-corporales' ? 'Corporales' :
+         post.category === 'maquillaje-profesional' ? 'Maquillaje' :
+         post.category === 'proteccion-solar' ? 'Protección Solar' : 'Antiaging'}
+      </span>
+    </div>
+  </div>
+
+  <div class="p-6 space-y-3">
+    <div class="flex items-center gap-3 text-xs text-gray-400">
+      <span>{post.date}</span>
+      <span>&middot;</span>
+      <span>{post.readTime} de lectura</span>
+    </div>
+
+    <h3 class="font-display text-lg font-semibold text-premium-dark dark:text-premium-cream group-hover:text-premium-gold transition-colors line-clamp-2">
+      {post.title}
+    </h3>
+
+    <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-3">
+      {post.excerpt}
+    </p>
+
+    <div class="flex flex-wrap gap-2 pt-2">
+      {post.tags.slice(0, 3).map((tag) => (
+        <span class="text-xs text-gray-400 bg-gray-100 dark:bg-premium-dark px-2 py-1 rounded-full">{tag}</span>
+      ))}
+    </div>
+
+    <a
+      href={`/blog/${post.slug}`}
+      class="inline-flex items-center gap-2 text-sm font-semibold text-premium-gold hover:text-premium-goldLight transition-colors pt-2 group/link"
+    >
+      Leer artículo
+      <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </a>
+  </div>
+</article>
