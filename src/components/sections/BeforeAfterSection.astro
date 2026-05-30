@@ -1,0 +1,28 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import BeforeAfterSlider from '../interactive/BeforeAfterSlider.astro';
+import { BEFORE_AFTER_ITEMS } from '../../data/gallery';
+import Button from '../ui/Button.astro';
+---
+
+<section class="section-padding relative overflow-hidden bg-premium-beige/30 dark:bg-premium-dark/50">
+  <div class="content-container">
+    <SectionTitle
+      title="Antes y Después"
+      subtitle="Resultados reales de nuestros tratamientos. La evidencia de nuestra experiencia y profesionalismo."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16 stagger-children">
+      {BEFORE_AFTER_ITEMS.slice(0, 6).map((item) => (
+        <BeforeAfterSlider {...item} />
+      ))}
+    </div>
+
+    <div class="text-center mt-12 reveal">
+      <Button href="/galeria" variant="outline" size="lg">
+        Ver Más Resultados
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </Button>
+    </div>
+  </div>
+</section>

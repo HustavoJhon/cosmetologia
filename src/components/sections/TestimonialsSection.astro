@@ -1,0 +1,29 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import TestimonialCard from '../cards/TestimonialCard.astro';
+import { TESTIMONIALS } from '../../data/testimonials';
+import Button from '../ui/Button.astro';
+---
+
+<section class="section-padding relative overflow-hidden">
+  <div class="absolute top-1/2 left-0 w-80 h-80 bg-premium-rose/10 rounded-full blur-3xl" />
+  <div class="content-container">
+    <SectionTitle
+      title="Lo Que Dicen Nuestras Clientas"
+      subtitle="Historias reales de transformación y satisfacción que nos motivan a seguir superándonos"
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16 stagger-children">
+      {TESTIMONIALS.slice(0, 6).map((testimonial) => (
+        <TestimonialCard testimonial={testimonial} />
+      ))}
+    </div>
+
+    <div class="text-center mt-12 reveal">
+      <Button href="/testimonios" variant="outline" size="lg">
+        Ver Todos los Testimonios
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </Button>
+    </div>
+  </div>
+</section>

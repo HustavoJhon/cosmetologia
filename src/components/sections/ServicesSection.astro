@@ -1,0 +1,30 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import ServiceCard from '../cards/ServiceCard.astro';
+import { SERVICES } from '../../data/services';
+import Button from '../ui/Button.astro';
+
+const featuredServices = SERVICES.filter((s) => s.featured).slice(0, 6);
+---
+
+<section class="section-padding relative overflow-hidden bg-premium-beige/30 dark:bg-premium-dark/50">
+  <div class="content-container">
+    <SectionTitle
+      title="Tratamientos Premium"
+      subtitle="Selección de nuestros tratamientos más exclusivos, diseñados para realzar tu belleza natural"
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-16 stagger-children">
+      {featuredServices.map((service, i) => (
+        <ServiceCard service={service} index={i} />
+      ))}
+    </div>
+
+    <div class="text-center mt-12 reveal">
+      <Button href="/servicios" variant="outline" size="lg">
+        Ver Todos los Servicios
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </Button>
+    </div>
+  </div>
+</section>

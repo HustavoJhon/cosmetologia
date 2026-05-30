@@ -1,0 +1,21 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import AnimatedCounter from '../interactive/AnimatedCounter.astro';
+---
+
+<section class="section-padding relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-96 h-96 bg-premium-gold/5 rounded-full blur-3xl" />
+  <div class="content-container">
+    <SectionTitle
+      title="Nuestras Cifras Hablan"
+      subtitle="Años de experiencia, miles de clientas satisfechas y resultados que transforman vidas"
+    />
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mt-16">
+      <AnimatedCounter value={15} suffix="+" label="Años de Experiencia" />
+      <AnimatedCounter value={2500} suffix="+" label="Clientas Satisfechas" />
+      <AnimatedCounter value={85} suffix="%" label="Clientas Recurrentes" />
+      <AnimatedCounter value={50} suffix="+" label="Tratamientos Exclusivos" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import PricingCard from '../cards/PricingCard.astro';
+import { PACKAGES, MEMBERSHIPS, PROMOTIONS } from '../../data/pricing';
+import Button from '../ui/Button.astro';
+---
+
+<section class="section-padding relative overflow-hidden bg-premium-beige/30 dark:bg-premium-dark/50">
+  <div class="content-container">
+    <SectionTitle
+      title="Paquetes y Membresías"
+      subtitle="Invierte en ti con nuestras opciones flexibles diseñadas para cada necesidad y presupuesto"
+    />
+
+    <div class="mt-16">
+      <h3 class="font-display text-2xl font-semibold text-premium-dark dark:text-premium-cream mb-8 text-center reveal">
+        Paquetes Especiales
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
+        {PACKAGES.map((pkg) => (
+          <PricingCard item={pkg} type="package" />
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-20">
+      <h3 class="font-display text-2xl font-semibold text-premium-dark dark:text-premium-cream mb-8 text-center reveal">
+        Membresías Exclusivas
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-children">
+        {MEMBERSHIPS.map((mem) => (
+          <PricingCard item={mem} type="membership" />
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-20">
+      <SectionTitle
+        title="Promociones Vigentes"
+        subtitle="Aprovecha nuestras ofertas exclusivas por tiempo limitado"
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 stagger-children">
+        {PROMOTIONS.map((promo) => (
+          <div class="glass-card rounded-2xl overflow-hidden hover-lift reveal">
+            <div class="h-40 bg-gradient-to-br from-premium-gold/20 to-premium-rose/20 flex items-center justify-center">
+              <span class="text-5xl font-display font-bold text-premium-gold">{promo.discount}</span>
+              <span class="text-premium-gold font-display ml-1">OFF</span>
+            </div>
+            <div class="p-6 space-y-3">
+              <h4 class="font-display font-semibold text-premium-dark dark:text-premium-cream">{promo.name}</h4>
+              <p class="text-sm text-gray-500 dark:text-gray-400">{promo.description}</p>
+              <div class="flex items-center justify-between pt-2">
+                <span class="text-xs text-gray-400">Válido hasta: {promo.validUntil}</span>
+                <Button href="/contacto" variant="outline" size="sm">Aprovechar</Button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

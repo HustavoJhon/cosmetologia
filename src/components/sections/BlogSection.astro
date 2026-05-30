@@ -1,0 +1,66 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import { BLOG_POSTS, BLOG_CATEGORIES } from '../../data/blog-posts';
+import BlogCard from '../cards/BlogCard.astro';
+import Button from '../ui/Button.astro';
+---
+
+<section class="section-padding relative overflow-hidden">
+  <div class="content-container">
+    <SectionTitle
+      title="Blog de Belleza y Bienestar"
+      subtitle="Consejos, tendencias y guías profesionales escritas por nuestros expertos en cosmetología"
+    />
+
+    <div class="mt-12 flex flex-wrap gap-2 justify-center reveal">
+      <button class="blog-filter text-sm px-4 py-2 rounded-full border border-premium-gold/20 text-gray-500 hover:bg-premium-gold hover:text-premium-dark transition-all duration-300 data-[active=true]:bg-premium-gold data-[active=true]:text-premium-dark" data-filter="all" data-active="true">
+        Todos
+      </button>
+      {BLOG_CATEGORIES.map((cat) => (
+        <button
+          class="blog-filter text-sm px-4 py-2 rounded-full border border-premium-gold/20 text-gray-500 hover:bg-premium-gold hover:text-premium-dark transition-all duration-300"
+          data-filter={cat.id}
+          data-active="false"
+        >
+          {cat.name}
+        </button>
+      ))}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-12 stagger-children" id="blog-grid">
+      {BLOG_POSTS.map((post) => (
+        <div data-category={post.category}>
+          <BlogCard post={post} />
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center mt-12 reveal">
+      <Button href="/blog" variant="outline" size="lg">
+        Ver Todos los Artículos
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20l5-5-5-5" transform="rotate(90 12 12)"/></svg>
+      </Button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const filters = document.querySelectorAll('.blog-filter');
+  const posts = document.querySelectorAll('#blog-grid > div');
+
+  filters.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filters.forEach((b) => b.setAttribute('data-active', 'false'));
+      btn.setAttribute('data-active', 'true');
+
+      const filter = btn.getAttribute('data-filter');
+      posts.forEach((post) => {
+        if (filter === 'all' || post.getAttribute('data-category') === filter) {
+          post.style.display = 'block';
+        } else {
+          post.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
