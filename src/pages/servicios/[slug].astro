@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionTitle from '../../components/ui/SectionTitle.astro';
+import Button from '../../components/ui/Button.astro';
+import { SERVICES } from '../../data/services';
+import { formatPrice } from '../../utils/helpers';
+
+export async function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.id },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const relatedServices = SERVICES.filter((s) => s.category === service.category && s.id !== service.id).slice(0, 3);
+---
+
+<BaseLayout title={service.name} description={service.description.slice(0, 160)} canonical={`/servicios/${service.id}`}>
+  <section class="relative min-h-[50vh] flex items-center overflow-hidden pt-24">
+    <div class="absolute inset-0 bg-gradient-to-br from-premium-dark via-premium-charcoal to-premium-dark">
+      <div class="absolute top-1/2 right-1/4 w-80 h-80 bg-premium-rose/10 rounded-full blur-3xl animate-float" />
+    </div>
+    <div class="relative z-10 content-container px-4">
+      <div class="max-w-4xl">
+        <span class="text-premium-gold text-sm tracking-[0.2em] uppercase font-medium reveal">{service.category}</span>
+        <h1 class="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-premium-cream mt-4 reveal" style="transition-delay: 0.2s">
+          {service.name}
+        </h1>
+        <p class="text-lg text-gray-300 mt-4 max-w-2xl reveal" style="transition-delay: 0.4s">
+          {service.description}
+        </p>
+        <div class="flex flex-wrap items-center gap-4 mt-8 reveal" style="transition-delay: 0.6s">
+          <Button href="/contacto" variant="primary" size="lg">Reservar Cita</Button>
+          <div class="flex items-center gap-3 text-premium-cream/80">
+            <span class="text-3xl font-bold text-premium-gold">{formatPrice(service.price)}</span>
+            {service.priceNote && <span class="text-sm text-gray-400">{service.priceNote}</span>}
+            <span class="w-px h-6 bg-white/20" />
+            <span class="text-sm">{service.duration}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="content-container">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div class="lg:col-span-2 space-y-8 reveal">
+          <div>
+            <h2 class="premium-subheading text-premium-dark dark:text-premium-cream mb-4">Descripción del Tratamiento</h2>
+            <p class="text-gray-500 dark:text-gray-400 leading-relaxed">{service.longDescription}</p>
+          </div>
+
+          <div>
+            <h2 class="premium-subheading text-premium-dark dark:text-premium-cream mb-4">Beneficios</h2>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {service.benefits.map((benefit) => (
+                <li class="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300">
+                  <svg class="w-5 h-5 text-premium-gold shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  {benefit}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="premium-subheading text-premium-dark dark:text-premium-cream mb-4">Recomendaciones</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              {['https://picsum.photos/seed/recomienda1/300/200', 'https://picsum.photos/seed/recomienda2/300/200', 'https://picsum.photos/seed/recomienda3/300/200'].map((src, i) => (
+                <div class="rounded-xl overflow-hidden aspect-[3/2]">
+                  <img src={src} alt={`Recomendación ${i + 1}`} class="w-full h-full object-cover" loading="lazy" />
+                </div>
+              ))}
+            </div>
+            <ul class="space-y-3">
+              {service.recommendations.map((rec) => (
+                <li class="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300">
+                  <svg class="w-5 h-5 text-premium-rose shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {rec}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-6 reveal" style="transition-delay: 0.2s">
+          <div class="glass-card rounded-2xl p-6 space-y-4 sticky top-28">
+            <h3 class="font-display font-semibold text-premium-dark dark:text-premium-cream">Resumen</h3>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between">
+                <span class="text-gray-400">Precio</span>
+                <span class="font-semibold text-premium-gold">{formatPrice(service.price)} {service.priceNote}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">Duración</span>
+                <span>{service.duration}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">Categoría</span>
+                <span class="capitalize">{service.category}</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-premium-gold/10">
+              <Button href="/contacto" variant="primary" size="lg" class="w-full">
+                Reservar Ahora
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {relatedServices.length > 0 && (
+    <section class="section-padding bg-premium-beige/30 dark:bg-premium-dark/50">
+      <div class="content-container">
+        <SectionTitle
+          title="Servicios Relacionados"
+          subtitle="También podrían interesarte estos tratamientos"
+        />
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 stagger-children">
+          {relatedServices.map((s) => (
+            <a href={`/servicios/${s.id}`} class="glass-card rounded-2xl p-6 hover-lift group">
+              <span class="text-xs text-premium-gold uppercase tracking-wider font-medium">{s.category}</span>
+              <h3 class="font-display text-lg font-semibold text-premium-dark dark:text-premium-cream mt-2 group-hover:text-premium-gold transition-colors">{s.name}</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mt-2 line-clamp-2">{s.description}</p>
+              <div class="flex items-center justify-between mt-4">
+                <span class="text-premium-gold font-bold">{formatPrice(s.price)}</span>
+                <span class="text-premium-gold group-hover:translate-x-1 transition-transform">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

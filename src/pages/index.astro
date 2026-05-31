@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import StatsSection from '../components/sections/StatsSection.astro';
+import ServicesSection from '../components/sections/ServicesSection.astro';
+import FeaturesSection from '../components/sections/FeaturesSection.astro';
+import BeforeAfterSection from '../components/sections/BeforeAfterSection.astro';
+import TestimonialsSection from '../components/sections/TestimonialsSection.astro';
+import GallerySection from '../components/sections/GallerySection.astro';
+import BlogSection from '../components/sections/BlogSection.astro';
+import PricingSection from '../components/sections/PricingSection.astro';
+import FAQSection from '../components/sections/FAQSection.astro';
+import CTASection from '../components/sections/CTASection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+---
+
+<BaseLayout transparentHeader canonical="/">
+  <HeroSection />
+  <FeaturesSection />
+  <StatsSection />
+  <ServicesSection />
+  <BeforeAfterSection />
+  <TestimonialsSection />
+  <GallerySection />
+  <BlogSection />
+  <PricingSection />
+  <FAQSection />
+  <CTASection />
+  <ContactSection />
+</BaseLayout>
+
+<script>
+  import { animateCounters } from '../animations/gsap-init';
+  document.addEventListener('astro:page-load', () => {
+    animateCounters('.counter');
+  });
+</script>

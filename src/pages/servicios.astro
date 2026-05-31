@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/ui/SectionTitle.astro';
+import ServiceCard from '../components/cards/ServiceCard.astro';
+import { SERVICES, SERVICE_CATEGORIES } from '../data/services';
+import CTASection from '../components/sections/CTASection.astro';
+---
+
+<BaseLayout title="Servicios" description="Descubre nuestra gama completa de tratamientos faciales, corporales, depilación y maquillaje profesional. Más de 50 tratamientos exclusivos." canonical="/servicios">
+  <section class="relative min-h-[50vh] flex items-center justify-center overflow-hidden pt-24">
+    <div class="absolute inset-0 bg-gradient-to-br from-premium-dark via-premium-charcoal to-premium-dark">
+      <div class="absolute top-1/3 left-1/3 w-80 h-80 bg-premium-gold/10 rounded-full blur-3xl animate-float" />
+    </div>
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+      <span class="text-premium-gold text-sm tracking-[0.2em] uppercase font-medium reveal">Servicios</span>
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-premium-cream mt-4 reveal" style="transition-delay: 0.2s">
+        Tratamientos Premium
+      </h1>
+      <p class="text-lg md:text-xl text-gray-300 mt-6 max-w-2xl mx-auto reveal" style="transition-delay: 0.4s">
+        Más de 50 tratamientos exclusivos diseñados para realzar tu belleza natural con la más avanzada tecnología
+      </p>
+    </div>
+  </section>
+
+  {SERVICE_CATEGORIES.map((cat) => {
+    const categoryServices = SERVICES.filter((s) => s.category === cat.id);
+    return (
+      <section id={cat.id} class="section-padding relative overflow-hidden even:bg-premium-beige/30 dark:even:bg-premium-dark/50">
+        <div class="content-container">
+          <SectionTitle
+            title={cat.name}
+            subtitle={cat.description}
+          />
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-16 stagger-children">
+            {categoryServices.map((service, i) => (
+              <ServiceCard service={service} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <CTASection />
+</BaseLayout>

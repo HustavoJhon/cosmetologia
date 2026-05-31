@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/ui/SectionTitle.astro';
+import TestimonialCard from '../components/cards/TestimonialCard.astro';
+import { TESTIMONIALS } from '../data/testimonials';
+import { BEFORE_AFTER_ITEMS } from '../data/gallery';
+import BeforeAfterSlider from '../components/interactive/BeforeAfterSlider.astro';
+import CTASection from '../components/sections/CTASection.astro';
+---
+
+<BaseLayout title="Testimonios" description="Más de 2,500 clientas satisfechas. Historias reales de transformación y resultados que avalan nuestra experiencia." canonical="/testimonios">
+  <section class="relative min-h-[40vh] flex items-center justify-center overflow-hidden pt-24">
+    <div class="absolute inset-0 bg-gradient-to-br from-premium-dark via-premium-charcoal to-premium-dark">
+      <div class="absolute top-1/2 left-1/3 w-80 h-80 bg-premium-gold/10 rounded-full blur-3xl animate-float" />
+    </div>
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+      <span class="text-premium-gold text-sm tracking-[0.2em] uppercase font-medium reveal">Testimonios</span>
+      <h1 class="text-4xl md:text-6xl font-display font-bold text-premium-cream mt-4 reveal" style="transition-delay: 0.2s">
+        Historias que nos Inspiran
+      </h1>
+      <p class="text-lg text-gray-300 mt-6 max-w-2xl mx-auto reveal" style="transition-delay: 0.4s">
+        Descubre por qué más de 2,500 clientas confían en nosotros para su cuidado personal
+      </p>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="content-container">
+      <SectionTitle
+        title="Opiniones de Nuestras Clientas"
+        subtitle="Cada historia es única y cada resultado nos llena de orgullo"
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16 stagger-children">
+        {TESTIMONIALS.map((testimonial) => (
+          <TestimonialCard testimonial={testimonial} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-premium-beige/30 dark:bg-premium-dark/50">
+    <div class="content-container">
+      <SectionTitle
+        title="Resultados Reales"
+        subtitle="La evidencia de nuestra experiencia y profesionalismo"
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16 stagger-children">
+        {BEFORE_AFTER_ITEMS.map((item) => (
+          <BeforeAfterSlider {...item} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="content-container">
+      <SectionTitle
+        title="Casos de Éxito"
+        subtitle="Transformaciones completas que demuestran el poder de nuestros tratamientos"
+      />
+
+      <div class="space-y-8 mt-16">
+        {[
+          { name: 'Transformación Integral', description: 'Programa completo de 6 meses que incluyó rejuvenecimiento facial, reducción de medidas y maquillaje profesional. Resultados visibles desde el primer mes.', rating: 5 },
+          { name: 'Antes y Después: Bodas', description: 'Paquete completo para novias que incluyó limpiezas faciales, tratamiento corporal y maquillaje profesional. Nuestra clienta lució espectacular en su gran día.', rating: 5 },
+          { name: 'Recuperación Post-Embarazo', description: 'Programa personalizado de radiofrecuencia corporal y drenaje linfático para recuperar la silueta después del embarazo. Resultados naturales y progresivos.', rating: 5 },
+        ].map((caso, i) => (
+          <div class="glass-card rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 hover-lift reveal">
+            <div class="w-full md:w-48 h-48 rounded-xl bg-gradient-to-br from-premium-gold/10 to-premium-roseLight/20 flex items-center justify-center shrink-0">
+              <span class="font-display text-5xl text-premium-gold/30">{caso.name.charAt(0)}</span>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center gap-2">
+                <h3 class="font-display text-xl font-semibold text-premium-dark dark:text-premium-cream">{caso.name}</h3>
+                <div class="flex gap-0.5">
+                  {[...Array(caso.rating)].map((_) => (
+                    <svg class="w-4 h-4 text-premium-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  ))}
+                </div>
+              </div>
+              <p class="text-gray-500 dark:text-gray-400 leading-relaxed">{caso.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import { BLOG_POSTS } from '../../data/blog-posts';
+import BlogCard from '../../components/cards/BlogCard.astro';
+
+export async function getStaticPaths() {
+  return BLOG_POSTS.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const relatedPosts = post.relatedPosts?.map((id) => BLOG_POSTS.find((p) => p.id === id)).filter(Boolean) || [];
+---
+
+<BaseLayout title={post.title} description={post.excerpt.slice(0, 160)} canonical={`/blog/${post.slug}`} type="article" publishedTime={post.date} author={post.author} tags={post.tags}>
+  <section class="relative min-h-[50vh] flex items-center overflow-hidden pt-24">
+    <div class="absolute inset-0 bg-gradient-to-br from-premium-dark via-premium-charcoal to-premium-dark">
+      <div class="absolute top-1/3 right-1/4 w-80 h-80 bg-premium-rose/10 rounded-full blur-3xl animate-float" />
+    </div>
+    <div class="relative z-10 content-container px-4">
+      <div class="max-w-4xl">
+        <div class="flex items-center gap-3 text-sm text-gray-400 reveal">
+          <span>{post.date}</span>
+          <span>&middot;</span>
+          <span>{post.readTime} de lectura</span>
+          <span>&middot;</span>
+          <span>{post.author}</span>
+        </div>
+        <h1 class="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-premium-cream mt-4 reveal" style="transition-delay: 0.2s">
+          {post.title}
+        </h1>
+        <p class="text-lg text-gray-300 mt-4 max-w-3xl reveal" style="transition-delay: 0.4s">
+          {post.excerpt}
+        </p>
+        <div class="flex flex-wrap gap-2 mt-6 reveal" style="transition-delay: 0.6s">
+          {post.tags.map((tag) => (
+            <span class="text-xs bg-white/10 text-premium-cream/80 px-3 py-1 rounded-full">{tag}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="content-container">
+      <div class="max-w-3xl mx-auto">
+        <div class="prose prose-lg dark:prose-invert max-w-none reveal">
+          {post.content.split('\n').filter(Boolean).map((line) => {
+            if (line.startsWith('## ')) {
+              return <h2 class="font-display text-2xl md:text-3xl font-semibold text-premium-dark dark:text-premium-cream mt-10 mb-4">{line.replace('## ', '')}</h2>;
+            }
+            if (line.startsWith('### ')) {
+              return <h3 class="font-display text-xl font-semibold text-premium-dark dark:text-premium-cream mt-8 mb-3">{line.replace('### ', '')}</h3>;
+            }
+            if (line.startsWith('- **')) {
+              const match = line.match(/- \*\*(.+?)\*\*: (.+)/);
+              if (match) {
+                return (
+                  <div class="flex items-start gap-3 my-2">
+                    <span class="w-2 h-2 rounded-full bg-premium-gold mt-2 shrink-0" />
+                    <p class="text-gray-600 dark:text-gray-300"><strong class="text-premium-dark dark:text-premium-cream">{match[1]}:</strong> {match[2]}</p>
+                  </div>
+                );
+              }
+            }
+            if (line.startsWith('- ')) {
+              return (
+                <div class="flex items-start gap-3 my-2">
+                  <span class="w-2 h-2 rounded-full bg-premium-gold mt-2 shrink-0" />
+                  <p class="text-gray-600 dark:text-gray-300">{line.replace('- ', '')}</p>
+                </div>
+              );
+            }
+            if (line.match(/^\d+\.\s/)) {
+              return (
+                <div class="flex items-start gap-3 my-2 ml-4">
+                  <span class="text-premium-gold font-bold text-sm mt-0.5">{line.match(/^(\d+)\./)?.[1]}.</span>
+                  <p class="text-gray-600 dark:text-gray-300">{line.replace(/^\d+\.\s/, '')}</p>
+                </div>
+              );
+            }
+            return <p class="text-gray-500 dark:text-gray-400 leading-relaxed mb-4">{line}</p>;
+          })}
+        </div>
+
+        <div class="flex items-center justify-between mt-12 pt-8 border-t border-premium-gold/10 reveal">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-premium-gold/30 to-premium-rose/30 flex items-center justify-center">
+              <span class="font-display font-bold text-premium-gold">{post.author.charAt(0)}</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-premium-dark dark:text-premium-cream">{post.author}</p>
+              <p class="text-xs text-gray-400">Experta en {post.category === 'cuidado-de-la-piel' ? 'Cuidado de la Piel' : post.category === 'ingredientes' ? 'Ingredientes' : post.category === 'tratamientos-corporales' ? 'Tratamientos Corporales' : post.category === 'maquillaje-profesional' ? 'Maquillaje Profesional' : post.category === 'proteccion-solar' ? 'Protección Solar' : 'Antiaging'}</p>
+            </div>
+          </div>
+          <Button href="/blog" variant="ghost" size="sm">
+            ← Volver al Blog
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {relatedPosts.length > 0 && (
+    <section class="section-padding bg-premium-beige/30 dark:bg-premium-dark/50">
+      <div class="content-container">
+        <h2 class="font-display text-2xl md:text-3xl font-semibold text-premium-dark dark:text-premium-cream text-center reveal">
+          Artículos Relacionados
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+          {relatedPosts.map((p) => p && <BlogCard post={p} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

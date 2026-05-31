@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FAQSection from '../components/sections/FAQSection.astro';
+import CTASection from '../components/sections/CTASection.astro';
+---
+
+<BaseLayout title="Preguntas Frecuentes" description="Resuelve todas tus dudas sobre nuestros tratamientos faciales, corporales, depilación, maquillaje y membresías." canonical="/faq">
+  <section class="relative min-h-[40vh] flex items-center justify-center overflow-hidden pt-24">
+    <div class="absolute inset-0 bg-gradient-to-br from-premium-dark via-premium-charcoal to-premium-dark">
+      <div class="absolute bottom-1/3 left-1/4 w-80 h-80 bg-premium-gold/10 rounded-full blur-3xl animate-float" />
+    </div>
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+      <span class="text-premium-gold text-sm tracking-[0.2em] uppercase font-medium reveal">FAQ</span>
+      <h1 class="text-4xl md:text-6xl font-display font-bold text-premium-cream mt-4 reveal" style="transition-delay: 0.2s">
+        Preguntas Frecuentes
+      </h1>
+      <p class="text-lg text-gray-300 mt-6 max-w-2xl mx-auto reveal" style="transition-delay: 0.4s">
+      </p>
+    </div>
+  </section>
+
+  <FAQSection />
+  <CTASection />
+</BaseLayout>
